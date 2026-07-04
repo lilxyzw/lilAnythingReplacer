@@ -4,6 +4,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using System.Threading.Tasks;
 using jp.lilxyzw.anythingreplacer.runtime;
+using nadena.dev.ndmf;
 using nadena.dev.ndmf.preview;
 using UnityEditor;
 using UnityEngine;
@@ -89,13 +90,24 @@ namespace jp.lilxyzw.anythingreplacer
                 switch (proxy)
                 {
                     case SkinnedMeshRenderer smr:
-                        if (smr.sharedMesh) smr.sharedMesh = mesh;
+                        if (smr.sharedMesh)
+                        {
+                            if (mesh && smr.sharedMesh != mesh) ObjectRegistry.RegisterReplacedObject(smr.sharedMesh, mesh);
+                            smr.sharedMesh = mesh;
+                        }
                         break;
                     case MeshRenderer mr:
                         var mf = mr.GetComponent<MeshFilter>();
-                        if (mf && mf.sharedMesh) mf.sharedMesh = mesh;
+                        if (mf && mf.sharedMesh)
+                        {
+                            if (mesh && mf.sharedMesh != mesh) ObjectRegistry.RegisterReplacedObject(mf.sharedMesh, mesh);
+                            mf.sharedMesh = mesh;
+                        }
                         break;
                 }
+                var sharedMaterials = proxy.sharedMaterials;
+                for (int i = 0; i < materials.Length; i++)
+                    if (materials[i] && sharedMaterials[i] != materials[i]) ObjectRegistry.RegisterReplacedObject(sharedMaterials[i], materials[i]);
                 proxy.sharedMaterials = materials;
             }
         }
