@@ -11,6 +11,7 @@ using UnityEngine;
 
 namespace jp.lilxyzw.anythingreplacer
 {
+    [RunsOnAllPlatforms]
     internal class AnythingReplacerPlugin : Plugin<AnythingReplacerPlugin>
     {
         public override string QualifiedName => "jp.lilxyzw.anythingreplacer";
